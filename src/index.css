@@ -8,4 +8,16 @@
 
 body {
   font-size: 16px;
+  background-color: #1b2533;
+  background-image: url(./assets/background/BG.png);
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+main {
+  padding: 0 50px;
+  max-width: 1400px;
+  margin: 0 auto;
 }
