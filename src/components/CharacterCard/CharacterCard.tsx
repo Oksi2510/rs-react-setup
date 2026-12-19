@@ -1,3 +1,5 @@
+import './CharacterCard.module.css';
+
 function CharacterCard() {
   return <div>CharacterCard</div>;
 }

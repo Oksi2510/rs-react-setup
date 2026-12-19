@@ -1,3 +1,5 @@
+import './CatalogPage.module.css';
+
 function CatalogPage() {
   return <div>CatalogPage</div>;
 }
