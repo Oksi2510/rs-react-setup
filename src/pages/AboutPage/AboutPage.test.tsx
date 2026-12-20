@@ -11,7 +11,7 @@ describe('AboutPage', () => {
 
   it('renders about page', () => {
     render(<AboutPage />);
-    expect(screen.getByText(/This is her second course at RS School/i)).toBeInTheDocument();
+    expect(screen.getByText(/This is her second course at RS School/iu)).toBeInTheDocument();
   });
 
   it('renders about page img alt', () => {
