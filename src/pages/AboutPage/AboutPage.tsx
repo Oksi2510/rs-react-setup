@@ -6,7 +6,7 @@ const AboutPage = () => {
   return (
     <div className={styles.about}>
       <div className={styles.about_me}>
-        <div className={styles.block}>
+        <div>
           <h2 className={styles.heading}>Oksana</h2>
           <p className={styles.text}>
             Studied restaurant management but chose a different path: front-end development. She’s
@@ -31,7 +31,7 @@ const AboutPage = () => {
         <div className={styles.img_box}>
           <img className={styles.img} src={oksiPS} alt="Oksana" />
         </div>
-        <div className={styles.block}>
+        <div>
           <h2 className={styles.heading}>About the App</h2>
           <p className={styles.text}>
             This is a catalog of characters from the animated series Rick and Morty. You can browse
