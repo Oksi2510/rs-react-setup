@@ -1,4 +1,5 @@
 .card {
+  position: relative;
   padding: 25px;
   background: #1e162fcc;
   color: #f5ead9;
@@ -8,7 +9,8 @@
   transition: all 300ms ease;
 }
 
-.card:hover {
+.card:hover,
+.card:focus-within {
   border-color: #c4aff2;
   transform: translateY(-5px);
   box-shadow: 0 8px 14px -5px rgb(196 175 242 / 55%);
@@ -18,6 +20,21 @@
 .name {
   text-align: center;
   margin-bottom: 15px;
+}
+
+.open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.open::after {
+  position: absolute;
+  inset: 0;
+  content: '';
 }
 
 .img_box {
