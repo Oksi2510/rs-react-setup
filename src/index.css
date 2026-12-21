@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
 *,
 *::before,
 *::after {
@@ -7,6 +9,7 @@
 }
 
 body {
+  font-family: 'Share Tech Mono', monospace;
   font-size: 16px;
   background-color: #1b2533;
   background-image: url(./assets/background/BG.png);
@@ -21,4 +24,11 @@ main {
   padding: 0 50px;
   max-width: 1400px;
   margin: 0 auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }

@@ -37,3 +37,15 @@
   object-position: center;
   background-color: #dcd1f435;
 }
+
+@media (max-width: 900px) {
+  .card {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 5px;
+  }
+}
