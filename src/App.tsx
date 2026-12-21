@@ -1,13 +1,8 @@
-import Header from './components/Header/Header';
-import CatalogPage from './pages/CatalogPage/CatalogPage';
+import { createRouter, RouterProvider } from '@tanstack/react-router';
+import { routeTree } from './routeTree.gen';
+
+const router = createRouter({ routeTree });
 
 export function App() {
-  return (
-    <>
-      <Header />
-      <main>
-        <CatalogPage />
-      </main>
-    </>
-  );
+  return <RouterProvider router={router} />;
 }

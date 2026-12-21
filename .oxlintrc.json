@@ -17,6 +17,7 @@
     "react/react-in-jsx-scope": "off"
   },
   "ignorePatterns": [
+    "src/routeTree.gen.ts",
     "dist",
     "coverage",
     "node_modules",
