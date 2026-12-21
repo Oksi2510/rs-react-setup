@@ -54,7 +54,6 @@
   background-repeat: no-repeat;
   position: absolute;
   display: block;
-  background-size: cover;
   background-position: center;
   z-index: -3;
   background-size: contain;
