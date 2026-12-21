@@ -4,7 +4,7 @@ import CharacterCard from '../../components/CharacterCard/CharacterCard';
 import { useState } from 'react';
 import type { Character } from '../../types/Character';
 
-function CatalogPage() {
+function CatalogPage({ characters }: { characters: Character[] }) {
   const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null);
 
   const handleCloseDetails = () => {
@@ -16,11 +16,9 @@ function CatalogPage() {
     <div className={styles.wrapper}>
       <div className={styles.list_wrapper}>
         <ul className={styles.list}>
-          {/* TODO  будет создаватся автомотически через API*/}
-          <CharacterCard onOpen={() => setSelectedCharacter({ name: 'Oksana Mirasova' })} />
-          <CharacterCard onOpen={() => setSelectedCharacter({ name: 'Oksana ' })} />
-          <CharacterCard />
-          <CharacterCard />
+          {characters.map((character) => {
+            return <CharacterCard key={character.id} character={character} />;
+          })}
         </ul>
       </div>
       <div

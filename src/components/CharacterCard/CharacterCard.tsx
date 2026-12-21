@@ -1,21 +1,18 @@
 import type { MouseEventHandler } from 'react';
 import styles from './CharacterCard.module.css';
-import example from '../../assets/oksi2510/oksiRun.png';
+import type { Character } from '../../types/Character';
 
-function CharacterCard({ onOpen }: { onOpen?: MouseEventHandler<HTMLButtonElement> }) {
+function CharacterCard({
+  character,
+}: {
+  onOpen?: MouseEventHandler<HTMLElement>;
+  character: Character;
+}) {
   return (
     <li className={styles.card}>
-      <h3 className={styles.name}>
-        {onOpen ? (
-          <button type="button" className={styles.open} onClick={onOpen}>
-            Name
-          </button>
-        ) : (
-          'Name'
-        )}
-      </h3>
+      <h3 className={styles.name}>{character.name}</h3>
       <div className={styles.img_box}>
-        <img className={styles.img} src={example} alt="character" />
+        <img className={styles.img} src={character.image} alt="character" />
       </div>
     </li>
   );
