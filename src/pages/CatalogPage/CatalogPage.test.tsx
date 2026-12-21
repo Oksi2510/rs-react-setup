@@ -3,7 +3,7 @@ import CatalogPage from './CatalogPage';
 
 describe('CatalogPage', () => {
   it('renders the catalog in app', () => {
-    render(<CatalogPage />);
+    render(<CatalogPage characters={[]} />);
     expect(screen.getByRole('list')).toBeInTheDocument();
   });
 });

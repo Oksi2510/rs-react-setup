@@ -1,23 +1,47 @@
 import { render, screen } from '@testing-library/react';
 import CharacterCard from './CharacterCard';
-import example from '../../assets/oksi2510/oksiRun.png';
+import type { Character } from '../../types/Character';
 
 describe('CharacterCard', () => {
+  const characterTest: Character = {
+    id: 999,
+    name: 'Test',
+    status: 'Alive',
+    species: 'Test',
+    type: 'Test',
+    gender: 'unknown',
+    origin: {
+      name: 'Test',
+      url: 'Test',
+    },
+    location: {
+      name: 'Test',
+      url: 'Test',
+    },
+    image: 'Test',
+    episode: ['999'],
+    url: 'Test',
+    created: 'Test',
+  };
+
   it('shows the character name', () => {
     render(
       <ul>
-        <CharacterCard />
+        <CharacterCard character={characterTest} />
       </ul>,
     );
-    expect(screen.getByRole('heading', { name: 'Name', level: 3 })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Test', level: 3 })).toBeInTheDocument();
   });
 
   it('uses the expected character image', () => {
     render(
       <ul>
-        <CharacterCard />
+        <CharacterCard character={characterTest} />
       </ul>,
     );
-    expect(screen.getByRole('img', { name: 'character' })).toHaveAttribute('src', example);
+    expect(screen.getByRole('img', { name: 'character' })).toHaveAttribute(
+      'src',
+      characterTest.image,
+    );
   });
 });
