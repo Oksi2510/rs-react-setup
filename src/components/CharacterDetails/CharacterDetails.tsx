@@ -18,11 +18,11 @@ function CharacterDetails({ onClose, dataCharacter }: CharacterDetailsProps) {
       </div>
       <div className={styles.text}>
         <h2 className={styles.heading}>{dataCharacter.name}</h2>
-        <p>Status: Alive</p>
-        <p>Species: Human</p>
-        <p>Gender: Female</p>
-        <p>Origin: Earth (Dimension Oksi-2510)</p>
-        <p>Episodes appeared in: 1</p>
+        <p>Status: {dataCharacter.status}</p>
+        <p>Species: {dataCharacter.species}</p>
+        <p>Gender: {dataCharacter.gender}</p>
+        <p>Origin: {dataCharacter.origin.name}</p>
+        <p>Episodes appeared in: {dataCharacter.episode}</p>
       </div>
       <button onClick={onClose} className={styles.btn}>
         close
