@@ -1,15 +1,16 @@
+import { Link } from '@tanstack/react-router';
 import styles from './Header.module.css';
 
 function Header() {
   return (
     <header className={styles.header}>
       <nav className={styles.navigation}>
-        <a className={styles.link} href="/catalog">
+        <Link to="/catalog" className={styles.link}>
           Catalog
-        </a>
-        <a className={styles.link} href="/about">
+        </Link>
+        <Link to="/about" className={styles.link}>
           About
-        </a>
+        </Link>
       </nav>
     </header>
   );

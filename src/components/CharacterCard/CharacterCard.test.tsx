@@ -2,6 +2,10 @@ import { render, screen } from '@testing-library/react';
 import CharacterCard from './CharacterCard';
 import type { Character } from '../../types/Character';
 
+vi.mock('@tanstack/react-router', () => ({
+  Link: ({ children }: { children: import('react').ReactNode }) => <>{children}</>,
+}));
+
 describe('CharacterCard', () => {
   const characterTest: Character = {
     id: 999,

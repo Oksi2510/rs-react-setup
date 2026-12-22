@@ -1,5 +1,4 @@
 import styles from './CharacterDetails.module.css';
-import oksi from '../../assets/oksi2510/oksiRun.png';
 import type { Character } from '../../types/Character';
 
 interface CharacterDetailsProps {
@@ -14,7 +13,7 @@ function CharacterDetails({ onClose, dataCharacter }: CharacterDetailsProps) {
   return (
     <>
       <div className={styles.img_wrapper}>
-        <img className={styles.img} src={oksi} alt="" />
+        <img className={styles.img} src={dataCharacter.image} alt="" />
       </div>
       <div className={styles.text}>
         <h2 className={styles.heading}>{dataCharacter.name}</h2>
