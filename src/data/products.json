@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "AI",
+    "price": 7.5,
+    "quantity": 16,
+    "image": "/products/AI.png",
+    "description": "An emerald-green pinecone ornament with silver-edged scales."
+  },
+  {
+    "id": 2,
+    "name": "ChatGPT",
+    "price": 8.9,
+    "quantity": 14,
+    "image": "/products/ChatGPT.png",
+    "description": "A deep green bauble with a gold band of festive motifs around the middle."
+  },
+  {
+    "id": 3,
+    "name": "Claude",
+    "price": 6.5,
+    "quantity": 10,
+    "image": "/products/claude.png",
+    "description": "A glossy red bauble decorated with a band of gold sunbursts inspired by Claude."
+  },
+  {
+    "id": 4,
+    "name": "Copilot",
+    "price": 7.5,
+    "quantity": 12,
+    "image": "/products/copilot.png",
+    "description": "A pearly cloud ornament with tiny snowflakes and the colorful Copilot logo."
+  },
+  {
+    "id": 5,
+    "name": "DeepSeek",
+    "price": 9.5,
+    "quantity": 18,
+    "image": "/products/deepseek.png",
+    "description": "A cobalt-blue whale ornament with a white belly and a raised tail, inspired by DeepSeek."
+  },
+  {
+    "id": 6,
+    "name": "Gemini",
+    "price": 8.5,
+    "quantity": 7,
+    "image": "/products/gemini.png",
+    "description": "A midnight-blue ornament with a ring of white starbursts inspired by Gemini."
+  },
+  {
+    "id": 7,
+    "name": "Midjourney",
+    "price": 9.9,
+    "quantity": 8,
+    "image": "/products/midjourney.png",
+    "description": "An amber pinecone ornament with glossy, golden-orange scales."
+  },
+  {
+    "id": 8,
+    "name": "Mistral",
+    "price": 5.9,
+    "quantity": 15,
+    "image": "/products/mistral.png",
+    "description": "A pearly white ornament with a narrow band of blue winter motifs."
+  },
+  {
+    "id": 9,
+    "name": "Perplexity",
+    "price": 8.9,
+    "quantity": 20,
+    "image": "/products/perplexity.png",
+    "description": "A metallic teal star ornament with sharply faceted points."
+  },
+  {
+    "id": 10,
+    "name": "Processor",
+    "price": 8.9,
+    "quantity": 9,
+    "image": "/products/processor.png",
+    "description": "A gold star ornament with circuit traces leading to a tiny chip at its center."
+  }
+]
