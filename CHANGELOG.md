@@ -72,3 +72,12 @@
 - **TODO:** Вернуться к выбору слайсов после работы над UI.
 - **Unresolved (not student's call):** До обсуждения селекторов для итогов, обоснования Context и Redux, способа сохранения корзины, маршрутизации, стратегии юнит-тестов и сценариев Playwright пока не дошли.
 - **Skills used:** /options, /log-decision.
+
+## 2026-12-27 — Загрузка товаров из локального JSON
+
+- **Did:** Добавила `getProducts` и перенесла `products.json` из `src/data` в `public/data`.
+- **Options considered:** В `docs/TASK.md` предложены FakeStore API и локальный JSON. Важна возможность загрузить товары через запрос.
+- **Decision & justification:** Переместила данные в `public`, чтобы имитировать запрос к серверу.
+- **Concepts explained:** `getProducts` запрашивает JSON через `fetch` с учётом базового пути приложения.
+- **TODO:** Подключить сервис к каталогу.
+- **Skills used:** /log-decision.
