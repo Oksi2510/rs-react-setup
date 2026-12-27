@@ -1,8 +1,12 @@
 import styles from './ProductCard.module.css';
 import type { Product } from '../../../types/Product';
+import { useState } from 'react';
+import getAvailableQuantity from '../../utils/getAvailableQuantity';
 
 function ProductCard({ product }: { product: Product }) {
-  let cost = 0;
+  const [count, setCount] = useState(0);
+  const availebl = getAvailableQuantity(product.quantity, 0); //ToDo вместо 0 берем количество в карзине
+  let cost = count * product.price;
   return (
     <li className={styles.card}>
       <h3 className={styles.name}>{product.name}</h3>
@@ -11,14 +15,23 @@ function ProductCard({ product }: { product: Product }) {
       </div>
       <p>{product.description}</p>
       <div>Price: {product.price}$</div>
-      <div>Cost: {cost}$</div>
+      <div>Cost: {cost.toFixed(1)}$</div>
+      <div>Availebl: {availebl}</div>
       <div className={styles.counter_container}>
         <div className={styles.counter}>
-          <button type="button" className={styles.counter_button}>
+          <button
+            onClick={() => setCount((prev) => Math.max(0, prev - 1))}
+            type="button"
+            className={styles.counter_button}
+          >
             -
           </button>
-          <span className={styles.count}>0</span>
-          <button type="button" className={styles.counter_button}>
+          <span className={styles.count}>{count}</span>
+          <button
+            onClick={() => setCount((prev) => Math.min(product.quantity, prev + 1))}
+            type="button"
+            className={styles.counter_button}
+          >
             +
           </button>
         </div>
