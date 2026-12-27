@@ -11,6 +11,9 @@ const Header = () => {
         <Link to="/catalog" className={styles.link}>
           Catalog
         </Link>
+        <Link to="/сart" className={styles.link}>
+          Cart
+        </Link>
       </nav>
       <button onClick={toggleTheme} className={styles.button}>
         {theme}

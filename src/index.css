@@ -32,3 +32,9 @@ select {
 [data-theme='Light'] {
   background-color: #5f87b1;
 }
+
+@media (max-width: 600px) {
+  main {
+    padding: 0 10px;
+  }
+}

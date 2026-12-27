@@ -9,8 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as CartRouteImport } from './routes/cart'
 import { Route as CatalogRouteImport } from './routes/catalog'
 
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CatalogRoute = CatalogRouteImport.update({
   id: '/catalog',
   path: '/catalog',
@@ -18,29 +24,40 @@ const CatalogRoute = CatalogRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/cart': typeof CartRoute
   '/catalog': typeof CatalogRoute
 }
 export interface FileRoutesByTo {
+  '/cart': typeof CartRoute
   '/catalog': typeof CatalogRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/cart': typeof CartRoute
   '/catalog': typeof CatalogRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/catalog'
+  fullPaths: '/cart' | '/catalog'
   fileRoutesByTo: FileRoutesByTo
-  to: '/catalog'
-  id: '__root__' | '/catalog'
+  to: '/cart' | '/catalog'
+  id: '__root__' | '/cart' | '/catalog'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  CartRoute: typeof CartRoute
   CatalogRoute: typeof CatalogRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/catalog': {
       id: '/catalog'
       path: '/catalog'
@@ -52,6 +69,7 @@ declare module '@tanstack/react-router' {
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  CartRoute: CartRoute,
   CatalogRoute: CatalogRoute,
 }
 export const routeTree = rootRouteImport
