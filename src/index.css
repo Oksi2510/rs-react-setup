@@ -8,7 +8,6 @@
 
 body {
   font-size: 16px;
-  background-color: #5f87b1;
   background-image: url(./assets/background/BG.png);
   background-attachment: fixed;
   background-size: cover;
@@ -26,4 +25,10 @@ main {
 button,
 select {
   cursor: pointer;
+}
+[data-theme='Dark'] {
+  background-color: #170e43;
+}
+[data-theme='Light'] {
+  background-color: #5f87b1;
 }

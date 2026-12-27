@@ -8,52 +8,52 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root';
-import { Route as CatalogRouteImport } from './routes/catalog';
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as CatalogRouteImport } from './routes/catalog'
 
 const CatalogRoute = CatalogRouteImport.update({
   id: '/catalog',
   path: '/catalog',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/catalog': typeof CatalogRoute;
+  '/catalog': typeof CatalogRoute
 }
 export interface FileRoutesByTo {
-  '/catalog': typeof CatalogRoute;
+  '/catalog': typeof CatalogRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  '/catalog': typeof CatalogRoute;
+  __root__: typeof rootRouteImport
+  '/catalog': typeof CatalogRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/catalog';
-  fileRoutesByTo: FileRoutesByTo;
-  to: '/catalog';
-  id: '__root__' | '/catalog';
-  fileRoutesById: FileRoutesById;
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths: '/catalog'
+  fileRoutesByTo: FileRoutesByTo
+  to: '/catalog'
+  id: '__root__' | '/catalog'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  CatalogRoute: typeof CatalogRoute;
+  CatalogRoute: typeof CatalogRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/catalog': {
-      id: '/catalog';
-      path: '/catalog';
-      fullPath: '/catalog';
-      preLoaderRoute: typeof CatalogRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof CatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   CatalogRoute: CatalogRoute,
-};
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
