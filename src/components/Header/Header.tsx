@@ -11,7 +11,7 @@ const Header = () => {
         <Link to="/catalog" className={styles.link}>
           Catalog
         </Link>
-        <Link to="/сart" className={styles.link}>
+        <Link to="/cart" className={styles.link}>
           Cart
         </Link>
       </nav>
