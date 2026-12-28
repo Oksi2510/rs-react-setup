@@ -1,3 +1,6 @@
+import { createRouter, RouterProvider } from '@tanstack/react-router';
+import { routeTree } from './routeTree.gen';
+
 /**
  * Placeholder starting point.
  *
@@ -6,15 +9,9 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+
+const router = createRouter({ routeTree, basepath: import.meta.env.BASE_URL });
+
 export function App() {
-  return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
-  );
+  return <RouterProvider router={router} />;
 }

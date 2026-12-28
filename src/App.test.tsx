@@ -1,11 +1,27 @@
 import { render, screen } from '@testing-library/react';
+import { Provider } from 'react-redux';
 import { App } from './App';
+import { ThemeProvider } from './context/ThemeContext';
+import { store } from './store/store';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
+vi.mock('./services/getProducts', () => ({
+  getProducts: () => Promise.resolve([]),
+}));
+
 describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+  it('renders links to Catalog and Cart', async () => {
+    render(
+      <Provider store={store}>
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
+      </Provider>,
+    );
+
+    expect(await screen.findByRole('link', { name: 'Catalog' })).toHaveAttribute(
+      'href',
+      '/catalog',
+    );
+    expect(screen.getByRole('link', { name: 'Cart' })).toHaveAttribute('href', '/cart');
   });
 });

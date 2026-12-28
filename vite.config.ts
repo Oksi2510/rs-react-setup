@@ -15,10 +15,29 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { tanstackRouter } from '@tanstack/router-plugin/vite';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    tanstackRouter({ target: 'react' }),
+    react(),
+    {
+      name: 'pages-route-entries',
+      apply: 'build',
+      generateBundle: {
+        order: 'post',
+        handler(_options, bundle) {
+          const index = bundle['index.html'];
+          if (index?.type !== 'asset') return;
+
+          for (const route of ['catalog', 'cart']) {
+            this.emitFile({ type: 'asset', fileName: `${route}/index.html`, source: index.source });
+          }
+        },
+      },
+    },
+  ],
   test: {
     globals: true,
     environment: 'jsdom',
