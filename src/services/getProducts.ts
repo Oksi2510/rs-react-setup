@@ -7,5 +7,9 @@ export async function getProducts(): Promise<Product[]> {
     throw new Error(`Could not load products: ${response.status}`);
   }
 
-  return response.json();
+  const products: Product[] = await response.json();
+  return products.map((product) => ({
+    ...product,
+    image: product.image.replace(/^\/products\//u, `${import.meta.env.BASE_URL}products/`),
+  }));
 }
