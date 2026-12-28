@@ -1,12 +1,18 @@
-import { useState } from 'react';
 import type { Product } from '../../../types/Product';
 import styles from './ProductCardForCart.module.css';
 import getAvailableQuantity from '../../utils/getAvailableQuantity';
+import { useSelector, useDispatch } from 'react-redux';
+import type { RootState } from '../../store/store';
+import { decreaseQuantity, addItem } from '../../store/cartSlice';
 
 const ProductCardForCart = ({ product }: { product: Product }) => {
-  const [count, setCount] = useState(0);
-  let cost = count * product.price;
-  const availebl = getAvailableQuantity(product.quantity, 0); //ToDo вместо 0 берем количество в карзине
+  const dispatch = useDispatch();
+  const cartQuantity = useSelector(
+    (state: RootState) =>
+      state.cart.items.find((item) => item.productId === product.id)?.quantity ?? 0,
+  );
+  let cost = cartQuantity * product.price;
+  const availebl = getAvailableQuantity(product.quantity, cartQuantity);
   return (
     <li className={styles.card}>
       <div className={styles.img_box}>
@@ -21,22 +27,22 @@ const ProductCardForCart = ({ product }: { product: Product }) => {
         <div className={styles.counter_container}>
           <div className={styles.counter}>
             <button
-              onClick={() => setCount((prev) => Math.max(0, prev - 1))}
+              onClick={() => dispatch(decreaseQuantity(product.id))}
               type="button"
               className={styles.counter_button}
             >
               -
             </button>
-            <span className={styles.count}>{count}</span>
+            <span className={styles.count}>{cartQuantity}</span>
             <button
-              onClick={() => setCount((prev) => Math.min(product.quantity, prev + 1))}
+              onClick={() => dispatch(addItem({ productId: product.id, quantity: 1 }))}
+              disabled={availebl <= 0}
               type="button"
               className={styles.counter_button}
             >
               +
             </button>
           </div>
-          <button className={styles.delate_btn}>Delete</button>
         </div>
       </div>
     </li>

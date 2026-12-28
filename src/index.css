@@ -20,15 +20,18 @@ main {
   padding: 0 50px;
   max-width: 1400px;
   margin: 0 auto;
+  min-height: calc(100vh - 60px);
 }
 
 button,
 select {
   cursor: pointer;
 }
+
 [data-theme='Dark'] {
   background-color: #170e43;
 }
+
 [data-theme='Light'] {
   background-color: #5f87b1;
 }

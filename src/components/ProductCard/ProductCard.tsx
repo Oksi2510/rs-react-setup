@@ -15,7 +15,6 @@ function ProductCard({ product }: { product: Product }) {
   const availebl = getAvailableQuantity(product.quantity, cartQuantity);
   const dispatch = useDispatch();
 
-  let cost = count * product.price;
   return (
     <li className={styles.card}>
       <h3 className={styles.name}>{product.name}</h3>
@@ -24,7 +23,7 @@ function ProductCard({ product }: { product: Product }) {
       </div>
       <p>{product.description}</p>
       <div>Price: {product.price}$</div>
-      <div>Cost: {cost.toFixed(1)}$</div>
+      <div>Cost: {(count * product.price).toFixed(1)}$</div>
       <div>Availebl: {availebl}</div>
       <div className={styles.counter_container}>
         <div className={styles.counter}>

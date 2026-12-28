@@ -1,24 +1,27 @@
 import { render, screen } from '@testing-library/react';
+import { Provider } from 'react-redux';
 import { App } from './App';
 import { ThemeProvider } from './context/ThemeContext';
+import { store } from './store/store';
+
+vi.mock('./services/getProducts', () => ({
+  getProducts: () => Promise.resolve([]),
+}));
 
 describe('App', () => {
-  it('renders the catalog link', async () => {
+  it('renders links to Catalog and Cart', async () => {
     render(
-      <ThemeProvider>
-        <App />
-      </ThemeProvider>,
+      <Provider store={store}>
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
+      </Provider>,
     );
 
-    expect(await screen.findByRole('link', { name: 'Catalog' })).toBeInTheDocument();
-  });
-  it('renders the catalog link', async () => {
-    render(
-      <ThemeProvider>
-        <App />
-      </ThemeProvider>,
+    expect(await screen.findByRole('link', { name: 'Catalog' })).toHaveAttribute(
+      'href',
+      '/catalog',
     );
-
-    expect(await screen.findByRole('link', { name: 'Cart' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Cart' })).toHaveAttribute('href', '/cart');
   });
 });

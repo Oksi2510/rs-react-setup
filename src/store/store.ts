@@ -6,7 +6,7 @@ const cartStorageKey = 'mini-shop-cart';
 function loadCartItems() {
   try {
     const savedCart = localStorage.getItem(cartStorageKey);
-    const savedItems = savedCart !== null ? JSON.parse(savedCart) : [];
+    const savedItems = savedCart === null ? [] : JSON.parse(savedCart);
     if (!Array.isArray(savedItems)) return [];
     const isValid = savedItems.every(
       (item) =>
